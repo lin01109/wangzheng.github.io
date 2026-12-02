@@ -156,6 +156,7 @@ summary:focus-visible {
   border-radius: 0;
   box-shadow: none;
   background: #fff;
+  overflow: visible;
 }
 
 .custom-md {
@@ -397,6 +398,7 @@ summary:focus-visible {
 
 .finder {
   padding: 0;
+  overflow: visible;
 }
 
 .finder form {
@@ -448,6 +450,25 @@ summary:focus-visible {
 .finder button:hover {
   border-color: var(--primary);
   color: var(--primary);
+}
+
+.finder input:focus,
+.finder select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.finder input:focus-visible,
+.finder select:focus-visible {
+  border-color: var(--primary);
+  outline: 1px solid var(--primary);
+  outline-offset: 0;
+}
+
+.finder button:focus-visible {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 #find-state {

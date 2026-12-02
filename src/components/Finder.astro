@@ -14,7 +14,7 @@ const rows = posts.map((p) => ({
 	url: getPostUrlBySlug(p.slug),
 }));
 ---
-<section class="card-base finder" data-rows={JSON.stringify(rows)}>
+<section class="finder" data-rows={JSON.stringify(rows)}>
 <form id="find-form"><label for="find-query">关键词</label><input id="find-query" name="q" type="search" placeholder="搜索文章内容"/><label for="find-tag">标签</label><select id="find-tag" name="tag"><option value="">全部标签</option>{tags.map(t=><option value={t}>{t}</option>)}</select><button type="submit">搜索</button><button id="find-reset" type="button">清除筛选 / 查看全部</button></form>
 <p id="find-state" role="status" aria-live="polite"></p><div id="find-results"></div>
 </section>

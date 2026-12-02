@@ -1,0 +1,12 @@
+{
+  "data_version": 2,
+  "templates_folder": "_templates",
+  "trigger_on_file_creation_mode": "folder",
+  "only_trigger_for_matching_files": true,
+  "folder_templates": [
+    {
+      "folder": "/",
+      "template": "_templates/blog-post.md"
+    }
+  ]
+}

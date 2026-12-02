@@ -13,6 +13,7 @@ export function prepareContent() {
   fs.mkdirSync(source, { recursive: true });
   let count = 0;
   for (const folder of fs.readdirSync(source, { withFileTypes: true })) {
+    if (folder.isDirectory() && (folder.name === '.obsidian' || folder.name === '_templates')) continue;
     if (!folder.isDirectory() || folder.isSymbolicLink() || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(folder.name)) throw new Error('文章必须使用小写英文 slug 目录');
     const dir = path.join(source,folder.name);
     const text = fs.readFileSync(path.join(dir,'index.md'),'utf8');

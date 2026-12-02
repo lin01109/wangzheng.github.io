@@ -1,0 +1,4 @@
+main.js -text -diff
+manifest.json -text
+styles.css -text
+LICENSE.TXT -text

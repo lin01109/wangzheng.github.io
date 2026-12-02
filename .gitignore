@@ -37,3 +37,6 @@ yarn.lock
 # ide
 .idea
 *.iml
+
+# Obsidian workspace state
+/content/articles/.obsidian/workspace*.json

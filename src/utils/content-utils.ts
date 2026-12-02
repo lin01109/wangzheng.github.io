@@ -9,7 +9,16 @@ async function getRawSortedPosts() {
 		return data.draft === false;
 	});
 
-	for (const post of allBlogPosts) { post.data.tags = [...new Set([...post.data.tags, post.data.category || ''].map(t => t.trim()).filter(Boolean))]; post.data.category = ''; }
+	for (const post of allBlogPosts) {
+		post.data.tags = [
+			...new Set(
+				[...post.data.tags, post.data.category || ""]
+					.map((t) => t.trim())
+					.filter(Boolean),
+			),
+		];
+		post.data.category = "";
+	}
 	const sorted = allBlogPosts.sort((a, b) => {
 		const dateA = new Date(a.data.published);
 		const dateB = new Date(b.data.published);

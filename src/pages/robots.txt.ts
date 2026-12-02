@@ -1,11 +1,11 @@
 import type { APIRoute } from "astro";
-import { url } from '../utils/url-utils';
+import { url } from "../utils/url-utils";
 
 const robotsTxt = `
 User-agent: *
-Disallow: ${url('/_astro/')}
+Disallow: ${url("/_astro/")}
 
-Sitemap: ${new URL(url('/sitemap-index.xml'), import.meta.env.SITE).href}
+Sitemap: ${new URL(url("/sitemap-index.xml"), import.meta.env.SITE).href}
 `.trim();
 
 export const GET: APIRoute = () => {

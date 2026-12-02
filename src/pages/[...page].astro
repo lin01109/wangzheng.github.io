@@ -1,18 +1,24 @@
 ---
-import MainGridLayout from '../layouts/MainGridLayout.astro';
-import { getSortedPosts } from '../utils/content-utils';
-import { getTagUrl, getPostUrlBySlug } from '../utils/url-utils';
-export function getStaticPaths() { return [{ params: { page: undefined } }]; }
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { getSortedPosts } from "../utils/content-utils";
+import { getPostUrlBySlug, getTagUrl } from "../utils/url-utils";
+export function getStaticPaths() {
+	return [{ params: { page: undefined } }];
+}
 const posts = await getSortedPosts();
 const counts = new Map<string, number>();
 const years = new Map<number, typeof posts>();
 for (const post of posts) {
-  for (const tag of post.data.tags) counts.set(tag, (counts.get(tag) || 0) + 1);
-  const year = post.data.published.getUTCFullYear();
-  if (!years.has(year)) years.set(year, []);
-  years.get(year)!.push(post);
+	for (const tag of post.data.tags) counts.set(tag, (counts.get(tag) || 0) + 1);
+	const year = post.data.published.getUTCFullYear();
+	const entries = years.get(year);
+	if (entries) {
+		entries.push(post);
+	} else {
+		years.set(year, [post]);
+	}
 }
-const tags = [...counts].sort(([a], [b]) => a.localeCompare(b, 'zh-CN'));
+const tags = [...counts].sort(([a], [b]) => a.localeCompare(b, "zh-CN"));
 ---
 <MainGridLayout title="文章">
   {tags.length > 0 && <section class="archive-tags" aria-labelledby="tags-heading">

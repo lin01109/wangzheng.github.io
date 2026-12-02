@@ -1,7 +1,13 @@
 ---
-import type {MarkdownHeading} from 'astro';
-interface Props {class?:string;headings:MarkdownHeading[]}
-const headings=Astro.props.headings.filter(h=>h.depth===2||h.depth===3);
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+	class?: string;
+	headings: MarkdownHeading[];
+}
+const headings = Astro.props.headings.filter(
+	(h) => h.depth === 2 || h.depth === 3,
+);
 ---
 <table-of-contents aria-label="文章大纲">{headings.map(h=><a href={'#'+h.slug} class:list={[{'subheading':h.depth===3}]}>{h.text.replace(/#$/, "").trim()}</a>)}</table-of-contents>
 <script>

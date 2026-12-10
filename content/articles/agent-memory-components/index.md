@@ -41,7 +41,7 @@ draft: false
 - **Sonnet 3.7**：什么都觉得重要，来者不拒地写。游戏状态一直在变，详细记录很快过时。约第 10,000 步时，它开了第四个“master”记忆文件夹，随后 17 步里建了 6 个文件、删了 9 个，游戏里什么都没做。
 - **Fable 5**：只记游戏没明说的信息，避免冗余。它写了 9 个文件、分在两个文件夹里，外加一个顶层 `global.md`，拿到 4 个徽章。
 
-![Sonnet 3.7 与 Fable 5 的记忆目录对比：413 个文件对 10 个文件](./images/pokemon-memory-treemap.png)
+![Sonnet 3.7 与 Fable 5 的记忆目录对比：413 个文件对 10 个文件](./pokemon-memory-treemap.png)
 
 *图：两个模型在第 9,989 步时的记忆量，面积与字符数成正比。来源：Anthropic 原文。*
 
@@ -54,7 +54,7 @@ draft: false
 - 引导对较老、较弱的模型帮助最大。例如 Sonnet 4.6 在 CL-Bench 上，只加了“答题前先读记忆，再明确验证猜想”这一条提示，分数几乎翻倍。
 - 对前沿模型，通常只给简单指引。
 
-![Sonnet 4.6 加引导后的分数，以及“只记失败”规则对各模型的影响](./images/steering-sonnet46.png)
+![Sonnet 4.6 加引导后的分数，以及“只记失败”规则对各模型的影响](./steering-sonnet46.png)
 
 *图：左边是 Sonnet 4.6 加引导后的提升；右边是给模型加“只记录失败”规则后，记忆带来的收益反而下降。来源：Anthropic 原文。*
 
@@ -70,9 +70,9 @@ draft: false
 
 笔记可能一开始就是错的，或随环境漂移而过时，而后续会话还会信任它。Dreaming 让 Claude 拿笔记去对照原始会话记录（transcript）。文中有例子：Claude 核对后发现一条笔记有误，并改写了它。
 
-![Pokémon 例子：原始记忆写错了方向，做梦后改对](./images/pokemon-dreaming-fix.png)
+![Pokémon 例子：原始记忆写错了方向，做梦后改对](./pokemon-dreaming-fix.png)
 
-![三组对比：做梦后更快到达目的地，只用原始记忆的组则掉下了悬崖](./images/pokemon-cerulean-progress.png)
+![三组对比：做梦后更快到达目的地，只用原始记忆的组则掉下了悬崖](./pokemon-cerulean-progress.png)
 
 *图：Pokémon 任务中，笔记写错了前进方向；做梦后纠正，到达目的地。来源：Anthropic 原文。*
 
@@ -85,7 +85,7 @@ Wiki 的适用范围：
 - 对跨多篇文档、需要判断或计算的任务，帮助大。
 - 对只涉及单篇文档的任务，帮助小。
 
-![Wiki 帮助大和帮助小的两类任务](./images/wiki-benefit-criteria.png)
+![Wiki 帮助大和帮助小的两类任务](./wiki-benefit-criteria.png)
 
 *图：左边的任务大多要跨文档、需要判断或计算，Wiki 帮助大；右边的任务多数靠单篇文档检索就能答。来源：Anthropic 原文。*
 
@@ -110,7 +110,7 @@ Dreaming 可以把重要笔记“浮”到记忆层级的顶部，由 harness �
 - 一开始用通用的建 Wiki 指令，没说明怎么用 Wiki。多个 agent 把条款混在一起概括，还同时改写同一张共享表，互相覆盖，只保住 72%（41/57）的关键事实。
 - 之后让 Claude 反思失败、改指令、重建 Wiki。新指令要求每个 agent 负责一份合同、独立建页、逐字摘录条款，事实保留率升到 100%（57/57）。
 
-![改指令前后：多个 agent 写同一页，对比每份合同一个负责人](./images/lab-shared-page-vs-owner.png)
+![改指令前后：多个 agent 写同一页，对比每份合同一个负责人](./lab-shared-page-vs-owner.png)
 
 *图：改指令前后对比。来源：Anthropic 原文。*
 

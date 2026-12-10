@@ -16,4 +16,4 @@ interface Props {
 const { headings = [], ...props } = Astro.props;
 const outline = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
-<Layout {...props}><slot slot="head" name="head"/><div id="navbar-wrapper"><Navbar/></div><main id="swup-container" class:list={["white-layout", {"has-outline": outline.length > 0}]}><div id="toc">{outline.length > 0 && <aside class="outline"><details open><summary>文章大纲</summary><TOC headings={outline}/></details></aside>}</div><div id="content-wrapper"><slot/><Footer/></div></main></Layout>
+<Layout {...props}><slot slot="head" name="head"/><div id="navbar-wrapper"><Navbar/></div><main id="swup-container" class:list={["white-layout", {"has-outline": outline.length > 0}]}><div id="toc">{outline.length > 0 && <aside class="article-outline"><details open><summary>文章大纲</summary><TOC headings={outline}/></details></aside>}</div><div id="content-wrapper"><slot/><Footer/></div></main></Layout>

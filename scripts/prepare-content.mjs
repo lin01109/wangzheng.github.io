@@ -27,6 +27,16 @@ export function prepareContent() {
     const dest = path.join(target,folder.name);
     fs.mkdirSync(dest,{recursive:true});
     for (const file of fs.readdirSync(dir,{withFileTypes:true})) {
+      if (file.isDirectory() && file.name === 'images') {
+        const imageDir = path.join(dir,file.name);
+        const imageDest = path.join(dest,file.name);
+        fs.mkdirSync(imageDest,{recursive:true});
+        for (const image of fs.readdirSync(imageDir,{withFileTypes:true})) {
+          if (!image.isFile() || image.isSymbolicLink() || !/^[a-z0-9-]+\.(png|jpg|jpeg|webp|avif|svg)$/.test(image.name)) throw new Error(`${folder.name}: 不允许的文件 ${image.name}`);
+          fs.copyFileSync(path.join(imageDir,image.name),path.join(imageDest,image.name));
+        }
+        continue;
+      }
       if (!file.isFile() || file.isSymbolicLink() || !/^(index\.md|[a-z0-9-]+\.(png|jpg|jpeg|webp|avif|svg))$/.test(file.name)) throw new Error(`${folder.name}: 不允许的文件 ${file.name}`);
       fs.copyFileSync(path.join(dir,file.name),path.join(dest,file.name));
     }
